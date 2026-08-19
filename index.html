@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta name="description" content="Organize suas tarefas do dia a dia de forma simples.">
+
+    <title>Minhas Tarefas</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <h1>Minhas tarefas</h1>
+
+            <p>
+                Organize seu dia, uma tarefa por vez.
+            </p>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <!-- FORMULÁRIO -->
+        <section class="nova-tarefa">
+            <h2>Nova tarefa</h2>
+
+            <div class="formulario">
+                <input
+                    type="text"
+                    id="titulo-tarefa"
+                    placeholder="Título da tarefa"
+                >
+
+                <textarea
+                    id="descricao-tarefa"
+                    placeholder="Descrição da tarefa"
+                ></textarea>
+
+                <button id="botao-criar">
+                    + Criar tarefa
+                </button>
+            </div>
+        </section>
+
+        <!-- LISTA DE TAREFAS -->
+        <section class="tarefas-section">
+            <div class="titulo-lista">
+                <h2>Minhas tarefas</h2>
+                <span id="contador-tarefas"></span>
+            </div>
+
+            <div id="lista-tarefas"></div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

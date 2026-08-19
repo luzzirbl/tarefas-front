@@ -1,0 +1,349 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul-royal: #1e40af;
+    --azul-royal-claro: #3b5bdb;
+    --azul-royal-escuro: #1e3a8a;
+    --indigo: #4338ca;
+    --fundo: #eef1f9;
+    --texto: #1e293b;
+    --texto-suave: #64748b;
+    --branco: #ffffff;
+    --sombra: 0 4px 20px rgba(30, 58, 138, 0.08);
+    --sombra-hover: 0 8px 28px rgba(30, 58, 138, 0.14);
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+
+/* CABEÇALHO */
+.cabecalho {
+    background: linear-gradient(
+        135deg,
+        var(--azul-royal-escuro),
+        var(--azul-royal) 55%,
+        var(--indigo)
+    );
+    color: white;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cabecalho::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 85% 20%, rgba(255,255,255,0.12), transparent 55%);
+    pointer-events: none;
+}
+
+.cabecalho-conteudo {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.cabecalho h1 {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+}
+
+.cabecalho p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 16px;
+}
+
+
+/* CONTAINER */
+.container {
+    max-width: 1100px;
+    margin: -30px auto 40px;
+    padding: 0 20px;
+    position: relative;
+}
+
+
+/* NOVA TAREFA */
+.nova-tarefa {
+    background: var(--branco);
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+    margin-bottom: 40px;
+    border: 1px solid rgba(30, 64, 175, 0.06);
+}
+
+.nova-tarefa h2 {
+    margin-bottom: 20px;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--azul-royal-escuro);
+}
+
+
+/* FORMULÁRIO */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.formulario input,
+.formulario textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #dbe2f0;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fbfcfe;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formulario textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+    outline: none;
+    border-color: var(--azul-royal-claro);
+    box-shadow: 0 0 0 4px rgba(59, 91, 219, 0.12);
+    background: var(--branco);
+}
+
+
+/* BOTÃO CRIAR */
+#botao-criar {
+    align-self: flex-start;
+    border: none;
+    background: linear-gradient(
+        135deg,
+        var(--azul-royal),
+        var(--indigo)
+    );
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#botao-criar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(30, 64, 175, 0.35);
+}
+
+#botao-criar:active {
+    transform: translateY(0);
+}
+
+
+/* TÍTULO DA LISTA */
+.titulo-lista {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.titulo-lista h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--azul-royal-escuro);
+}
+
+#contador-tarefas {
+    background: #dbe4fd;
+    color: var(--azul-royal);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* LISTA */
+#lista-tarefas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* ESTADO VAZIO */
+.estado-vazio {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--texto-suave);
+    background: var(--branco);
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+}
+
+/* ESTADO DE ERRO */
+.estado-erro {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px 20px;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 16px;
+}
+
+
+/* CARD */
+.card {
+    background: var(--branco);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid rgba(30, 64, 175, 0.06);
+    border-top: 3px solid var(--azul-royal-claro);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card:hover {
+    box-shadow: var(--sombra-hover);
+    transform: translateY(-2px);
+}
+
+.card h2 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.card p {
+    color: var(--texto-suave);
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.card.concluida {
+    border-top-color: #86efac;
+}
+
+.card.concluida h2 {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+/* ETIQUETAS */
+.etiqueta {
+    display: inline-block;
+    width: fit-content;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* BADGES (prioridade, status, atraso) */
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge-prioridade-baixa {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.badge-prioridade-media {
+    background: #fef9c3;
+    color: #a16207;
+}
+
+.badge-prioridade-alta {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.badge-prioridade-urgente {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-status-concluida {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.badge-status-pendente {
+    background: #e0e7ff;
+    color: var(--azul-royal);
+}
+
+.badge-atraso {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* BOTÕES DO CARD */
+.card > .botoes {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.card button {
+    border: none;
+    padding: 9px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.card button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.botao-concluir {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.botao-editar {
+    background: #e0e7ff;
+    color: var(--azul-royal);
+}
+
+.botao-excluir {
+    background: #fee2e2;
+    color: #b91c1c;
+}
